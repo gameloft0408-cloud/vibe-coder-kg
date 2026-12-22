@@ -3,8 +3,9 @@
    1) Конфигурация (номер, Telegram)
    2) Тил которгуч KG / RU
    3) Мобилдик меню
-   4) Көрүнүү анимациясы
+   4) Портфолио сцендери (скроллго жараша кыймыл)
    5) Форма: валидация + «Рахмат» + WhatsApp
+   6) Статистика
    ========================================================= */
 
 /* ---------- 0. КООПСУЗДУК ---------- */
@@ -28,38 +29,53 @@ const CONFIG = {
 /* ---------- 2. ТИЛДЕР ----------
    Кыргызча текст index.html ичинде жазылган (баштапкы тил, SEO үчүн).
    Төмөндө орусча котормолор. Ачкыч = data-i18n атрибуту. */
-const PH = '<span class="ph">[ОРУН АЛМАШТЫР]</span>';
-
 const RU = {
-  'nav.services': 'Услуги', 'nav.course': 'Курс', 'nav.works': 'Работы', 'nav.pricing': 'Цены', 'nav.contact': 'Контакты',
-  'tab.adv': 'Преимущества',
-
-  'hero.eyebrow': 'AI-чат-боты, сайты и автоматизация',
-  'hero.title': 'От идеи до работающего сайта — <span class="text-gold">быстро, с AI</span>',
-  'hero.sub': 'Чат-боты, автоматизация, сайты и приложения для вашего бизнеса. На курсе по vibe coding вы научитесь делать это сами.',
-  'hero.priceLabel': 'Цена',
-  'hero.price': 'Услуги — от $150 · Курс — от $50',
-  'hero.cta': 'Написать в WhatsApp',
-  'hero.link': 'О курсе',
-
-  'prob.title': 'Заказать сайт не должно быть сложно',
-  'prob.tag1': 'Проблема', 'prob.tag2': 'Решение',
-  'prob.1': 'Сайты делают долго, а цена непонятна',
-  'prob.2': 'В курсах много теории, но нет собственного результата',
-  'prob.3': 'Среди AI-инструментов непонятно, с чего начать',
-  'sol.1': 'Быстрый прототип с помощью AI и прозрачная цена',
-  'sol.2': 'Практика: к концу курса у вас готов собственный проект',
-  'sol.3': 'Сопровождение от начала до конца — прямая связь в WhatsApp',
-
-  'adv.title': 'С нами удобно работать',
-  'adv.1.t': 'Быстро с AI', 'adv.1.d': 'Прототип вы увидите быстро, правки вносим оперативно.',
-  'adv.2.t': 'Понятный процесс', 'adv.2.d': 'Каждый этап и цена согласуются заранее.',
-  'adv.3.t': 'Адаптация под телефон', 'adv.3.d': 'Страницы корректно выглядят начиная с экрана 375px.',
-  'adv.4.t': 'Прямая связь в WhatsApp', 'adv.4.d': 'Вопросы и правки — напрямую, без посредников.',
-
-  'adv.k1': 'Прототип', 'adv.k2': 'Правки', 'adv.k3': 'Готовый сайт',
-  'adv.s1': 'Разговор', 'adv.s2': 'Цена', 'adv.s3': 'Работа', 'adv.s4': 'Сдача',
-  'adv.c1': 'Здравствуйте, нужен сайт', 'adv.c2': 'Здравствуйте! Назову цену',
+  'nav.services': 'Услуги',
+  'nav.course': 'Курс',
+  'nav.works': 'Портфолио',
+  'nav.pricing': 'Цены',
+  'nav.contact': 'Контакты',
+  'hero.title': 'Мои<br>работы',
+  'hero.sub': 'Ресторан, магазин одежды, учебный центр, врачи и производство газоблока. Все пять проектов можно открыть и попробовать прямо сейчас.',
+  'hero.cta': 'Смотреть работы',
+  'hero.wa': 'Написать в WhatsApp',
+  'w.open': 'Открыть сайт',
+  'w.same': 'Мне нужен такой же',
+  'w.ali.what': 'Ресторан в Оше',
+  'w.ali.desc': 'Гость выбирает блюда в меню, складывает в корзину и указывает адрес. Готовый заказ приходит ресторану в WhatsApp.',
+  'w.ali.f1': '<b>228</b> блюд и напитков',
+  'w.ali.f2': '<b>20</b> категорий и поиск',
+  'w.ali.f3': '<b>2</b> языка: кыргызский, русский',
+  'w.ali.r1': 'Заказы с сайта',
+  'w.ali.r2': 'Срок',
+  'w.ali.r3': '1,5 месяца',
+  'w.abad.what': 'Магазин одежды в Оше',
+  'w.abad.desc': 'Покупатель открывает вещь, выбирает размер и цвет. Продавцу всё приходит одним списком в WhatsApp.',
+  'w.abad.f1': '<b>20</b> вещей и аксессуаров',
+  'w.abad.f2': '<b>4</b> магазина с адресами на карте',
+  'w.abad.f3': '<b>2</b> языка, светлая и тёмная тема',
+  'w.sabak.what': 'CRM для учебных центров',
+  'w.sabak.desc': 'Оплаты, посещаемость, расписание и зарплаты учителей в одном месте. Каждый день директор начинает с готового отчёта.',
+  'w.sabak.f1': '<b>200+</b> студентов в центре My Academy',
+  'w.sabak.f2': '<b>6</b> ролей: от директора до родителя',
+  'w.sabak.f3': '<b>4</b> языка интерфейса',
+  'w.sabak.d1': 'Отчёт у директора в Telegram',
+  'w.sabak.d2': 'Замена учителя, все получили уведомление',
+  'w.sabak.d3': 'AI собрал тест по теме',
+  'w.sabak.d4': 'Родители получили отчёт',
+  'w.med.what': 'Система-помощник для врачей',
+  'w.med.desc': 'Врач говорит с пациентом, а система замечает опасные признаки и сразу предупреждает. Диагноз и решение остаются за врачом.',
+  'w.med.f1': '<b>Сразу</b> предупреждает, ещё до конца фразы',
+  'w.med.f2': '<b>Не хранит</b> текст консультации',
+  'w.med.f3': '<b>2</b> языка: кыргызский, русский',
+  'w.med.a1': 'Критично',
+  'w.med.a2': 'Внезапная сильная головная боль. Исключить субарахноидальное кровоизлияние.',
+  'w.med.note': 'Вход в систему по логину врача.',
+  'w.gaza.what': 'Производство газоблока в Бухаре, Узбекистан',
+  'w.gaza.desc': 'Покупатель вводит площадь дома, и сайт сам считает, сколько нужно блоков. Затем блоки кладут в корзину и оставляют заявку.',
+  'w.gaza.f1': '<b>1 560</b> блоков: расчёт для дома 120 м²',
+  'w.gaza.f2': '<b>3</b> языка: узбекский, русский, английский',
+  'w.gaza.f3': '<b>2</b> темы: светлая и тёмная',
   'srv.sub': 'Выберите то, что нужно вашему бизнесу',
   'srv.cta': 'Уточнить стоимость',
   'srv.ex': 'Пример:',
@@ -79,10 +95,20 @@ const RU = {
   'srv.4.d': 'Отдельная программа для работы внутри вашей компании. Открывается и на телефоне, и на компьютере, заменяет бумаги и Excel. Срок: 1–2 недели.',
   'srv.4.x': 'В транспортной компании водитель нажимает на телефоне «доставил», и вы сразу это видите. Звонки и бумаги не нужны.',
   'srv.4.n': 'Если заказать у программиста — от $5 000. Здесь дешевле и быстрее.',
-
+  'srv.done': 'Готовая работа:',
+  'st.1.t': 'Разговор',
+  'st.1.d': 'Пишете в WhatsApp и рассказываете, что нужно.',
+  'st.2.t': 'Цена',
+  'st.2.d': 'Каждый этап и цену согласуем заранее.',
+  'st.3.t': 'Работа',
+  'st.3.d': 'Прототип увидите быстро, правки вносим оперативно.',
+  'st.4.t': 'Сдача',
+  'st.4.d': 'Полная оплата, когда принимаете проект. Поддержка есть и после.',
   'crs.title': 'Курс по vibe coding',
   'crs.sub': 'Научитесь создавать сайты, чат-ботов и автоматизации с помощью AI',
-  'crs.soon': 'Курс скоро стартует', 'crs.fmt': 'Формат', 'crs.start': 'Старт', 'crs.start.v': 'Скоро',
+  'crs.fmt': 'Формат',
+  'crs.start': 'Старт',
+  'crs.start.v': 'Скоро',
   'crs.fmt.v': 'Видеоуроки, Telegram-чат, Zoom',
   'crs.prog': 'Программа',
   'm.1': 'Концепция vibe coding и работа с AI (ChatGPT, Claude): промпты',
@@ -91,30 +117,28 @@ const RU = {
   'm.4': 'Углублённые модули по Make.com, Webflow, Bubble (Стандарт и VIP)',
   'm.5': 'Поиск клиентов, фриланс-биржи и продажа услуг (Стандарт и VIP)',
   'm.6': 'VIP: реальный проект клиента вместе с автором',
-  'crs.cta2': 'Выбрать тариф',
-
-  'wk.title': 'Наши работы',
-  'wk.soon.t': 'Первые проекты скоро появятся здесь',
-  'wk.soon.d': 'Мы будем добавлять в этот раздел выполненные работы. Станьте одним из первых клиентов и начните свой проект.',
-  'wk.cta': 'Обсудить проект',
-
-  'rev.title': 'Отзывы клиентов', 'rev.q': 'настоящий отзыв клиента', 'rev.n': 'имя и фамилия',
-
-  'pr.title': 'Тарифы курса', 'pr.note': 'Цены на услуги указаны в разделе «Услуги».',
-  't.badge': 'Основной тариф', 't.cta': 'Записаться заранее',
-  't.b.n': 'Базовый', 't.b.s': '«Самостоятельно»', 't.b.a': 'Для студентов и новичков',
+  'pr.title': 'Тарифы курса',
+  't.badge': 'Основной тариф',
+  't.cta': 'Записаться заранее',
+  't.b.n': 'Базовый',
+  't.b.s': '«Самостоятельно»',
+  't.b.a': 'Для студентов и новичков',
   't.b.f1': 'Концепция vibe coding, промпты для работы с AI (ChatGPT, Claude)',
   't.b.f2': 'Видеоуроки по Tilda и ManyChat',
   't.b.f3': 'Алгоритмы сборки простых проектов',
   't.b.f4': 'Нет куратора и проверки домашних заданий',
-  't.s.n': 'Стандарт', 't.s.s': '«С куратором»', 't.s.a': 'Для тех, кто хочет полностью освоить новую профессию и зарабатывать',
+  't.s.n': 'Стандарт',
+  't.s.s': '«С куратором»',
+  't.s.a': 'Для тех, кто хочет полностью освоить новую профессию и зарабатывать',
   't.s.f1': 'Все уроки базового тарифа',
   't.s.f2': 'Углублённые модули по Make.com, Webflow, Bubble',
   't.s.f3': 'Модуль о поиске клиентов, фриланс-биржах и продаже услуг',
   't.s.f4': 'Куратор проверяет домашние задания',
   't.s.f5': 'Закрытый Telegram-чат (комьюнити)',
   't.s.f6': 'Еженедельные сессии вопросов и ответов с автором в Zoom',
-  't.v.n': 'Премиум VIP', 't.v.s': '«Менторство»', 't.v.a': 'Для готовых предпринимателей и тех, кто планирует открыть своё IT-агентство',
+  't.v.n': 'Премиум VIP',
+  't.v.s': '«Менторство»',
+  't.v.a': 'Для готовых предпринимателей и тех, кто планирует открыть своё IT-агентство',
   't.v.f1': 'Все возможности тарифа «Стандарт»',
   't.v.f2': 'Индивидуальные консультации (1-on-1) с автором в Zoom',
   't.v.f3': 'Реальный проект клиента вместе с автором',
@@ -122,20 +146,29 @@ const RU = {
   't.v.f5': 'Мастермайнд по договорам, юридическим вопросам и продажам high-ticket',
   't.v.f6': 'Офлайн-встречи в Бишкеке',
   'faq.title': 'Частые вопросы',
-  'faq.1.q': 'Для кого этот курс?', 'faq.1.a': 'Для тех, кто хочет зарабатывать дополнительно; для тех, кто никогда не писал код, но хочет делать сайты; для тех, у кого есть 2 свободных часа в день; и для тех, у кого есть компьютер.',
-  'faq.2.q': 'За какое время будет готова работа?', 'faq.2.a': 'Быстрый лендинг — за 2–3 дня, внутреннее приложение — за 1–2 недели. Точные сроки обсудим в WhatsApp и согласуем заранее.',
-  'faq.3.q': 'Как проходит оплата?', 'faq.3.a': 'За услуги вносится предоплата (залог), а полная оплата — когда вы принимаете готовый проект. Курс оплачивается заранее.',
-  'faq.4.q': 'Есть ли поддержка после сдачи работы?', 'faq.4.a': 'Да, поддержка после сдачи работы, конечно, есть. Формат поддержки зависит от вида покупки: услуги или курса.',
-  'faq.5.q': 'Как начать?', 'faq.5.a': 'Напишите в WhatsApp — ответим на вопросы и предложим следующий шаг.',
-
-  'ct.title': 'Оставьте сообщение',
-  'ct.sub': 'После заполнения формы готовое сообщение откроется в WhatsApp — отправите его оттуда.',
+  'faq.1.q': 'Для кого этот курс?',
+  'faq.1.a': 'Для тех, кто хочет зарабатывать дополнительно; для тех, кто никогда не писал код, но хочет делать сайты; для тех, у кого есть 2 свободных часа в день; и для тех, у кого есть компьютер.',
+  'faq.2.q': 'За какое время будет готова работа?',
+  'faq.2.a': 'Быстрый лендинг — за 2–3 дня, внутреннее приложение — за 1–2 недели. Точные сроки обсудим в WhatsApp и согласуем заранее.',
+  'faq.3.q': 'Как проходит оплата?',
+  'faq.3.a': 'За услуги вносится предоплата (залог), а полная оплата — когда вы принимаете готовый проект. Курс оплачивается заранее.',
+  'faq.4.q': 'Есть ли поддержка после сдачи работы?',
+  'faq.4.a': 'Да, поддержка после сдачи работы, конечно, есть. Формат поддержки зависит от вида покупки: услуги или курса.',
+  'faq.5.q': 'Как начать?',
+  'faq.5.a': 'Напишите в WhatsApp — ответим на вопросы и предложим следующий шаг.',
+  'ct.title': 'Шестая работа может быть вашей',
+  'ct.sub': 'Заполните форму, и готовое сообщение откроется в WhatsApp. Останется отправить его.',
   'ct.direct': 'Или напишите напрямую:',
-  'ct.name': 'Ваше имя', 'ct.namePh': 'Например, Айбек',
+  'ct.name': 'Ваше имя',
+  'ct.namePh': 'Например, Айбек',
   'ct.phone': 'Телефон',
   'ct.topic': 'Что вас интересует?',
-  'ct.o1': 'Заказать сайт', 'ct.o2': 'Курс по vibe coding', 'ct.o3': 'Другое',
-  'ct.o4': 'AI-чат-бот', 'ct.o5': 'Автоматизация (CRM)', 'ct.o6': 'Внутреннее приложение (MVP)',
+  'ct.o1': 'Заказать сайт',
+  'ct.o2': 'Курс по vibe coding',
+  'ct.o3': 'Другое',
+  'ct.o4': 'AI-чат-бот',
+  'ct.o5': 'Автоматизация (CRM)',
+  'ct.o6': 'Внутреннее приложение (MVP)',
   'ct.msg': 'Сообщение (необязательно)',
   'ct.submit': 'Отправить',
   'err.name': 'Введите имя (минимум 2 буквы)',
@@ -143,19 +176,18 @@ const RU = {
   'ty.title': 'Спасибо!',
   'ty.text': 'Ваше сообщение готово. Нажмите «Отправить» в WhatsApp.',
   'ty.btn': 'Открыть WhatsApp',
-
-  'ft.privacy': 'Сайт собирает анонимную статистику (без cookie). Данные из формы видит только владелец сайта.', 'ft.tag': 'AI-чат-боты, сайты и курс', 'ft.rights': 'Все права защищены.'
+  'ft.privacy': 'Сайт собирает анонимную статистику (без cookie). Данные из формы видит только владелец сайта.'
 };
 
 /* Беттин мета-маалыматы */
 const META = {
   kg: {
-    title: 'vibe_coder.kg — AI чат-боттор, сайттар жана vibe coding курсу',
-    desc: "AI чат-боттор, CRM автоматташтыруу, сайттар жана ички тиркемелер — $150дөн. Vibe coding курсу — $50дөн. WhatsApp'ка жазыңыз."
+    title: 'vibe_coder.kg портфолиосу: сайттар, CRM жана AI системалар',
+    desc: 'Ресторан, кийим дүкөнү, окуу борбору, врачтар жана газоблок өндүрүшү үчүн жасалган беш долбоор. Ачып көрүңүз. Сайт заказ кылуу — WhatsApp аркылуу.'
   },
   ru: {
-    title: 'vibe_coder.kg — AI-чат-боты, сайты и курс по vibe coding',
-    desc: 'AI-чат-боты, автоматизация CRM, сайты и внутренние приложения — от $150. Курс по vibe coding — от $50. Пишите в WhatsApp.'
+    title: 'Портфолио vibe_coder.kg: сайты, CRM и AI-системы',
+    desc: 'Пять готовых проектов: ресторан, магазин одежды, учебный центр, врачи и производство газоблока. Откройте и попробуйте. Заказать сайт можно в WhatsApp.'
   }
 };
 
@@ -173,6 +205,11 @@ const WA_TEXT = {
     tb: 'Саламатсызбы! Vibe coding курсунун «Базалык» тарифине алдын ала жазылгым келет.',
     ts: 'Саламатсызбы! Vibe coding курсунун «Стандарт» тарифине алдын ала жазылгым келет.',
     tv: 'Саламатсызбы! Vibe coding курсунун «Премиум VIP» тарифине алдын ала жазылгым келет.',
+    w_ali: 'Саламатсызбы! Портфолиодон «Али Повар» сайтын көрдүм. Мага да ушундай сайт керек.',
+    w_abad: 'Саламатсызбы! Портфолиодон «Abad» сайтын көрдүм. Мага да ушундай дүкөн сайты керек.',
+    w_sabak: 'Саламатсызбы! Портфолиодон «SabakHub» системасын көрдүм. Мага да ушундай CRM керек.',
+    w_med: 'Саламатсызбы! Портфолиодон «MedTime» системасын көрдүм. Мага да ушундай система керек.',
+    w_gaza: 'Саламатсызбы! Портфолиодон «Gazablok» сайтын көрдүм. Мага да ушундай сайт керек.',
     direct: 'Саламатсызбы!'
   },
   ru: {
@@ -187,6 +224,11 @@ const WA_TEXT = {
     tb: 'Здравствуйте! Хочу записаться заранее на курс vibe coding, тариф «Базовый».',
     ts: 'Здравствуйте! Хочу записаться заранее на курс vibe coding, тариф «Стандарт».',
     tv: 'Здравствуйте! Хочу записаться заранее на курс vibe coding, тариф «Премиум VIP».',
+    w_ali: 'Здравствуйте! Пишу по портфолио: понравился сайт «Али Повар», нужен такой же.',
+    w_abad: 'Здравствуйте! Пишу по портфолио: понравился сайт «Abad», нужен такой же для магазина.',
+    w_sabak: 'Здравствуйте! Пишу по портфолио: понравилась система «SabakHub», нужна такая же CRM.',
+    w_med: 'Здравствуйте! Пишу по портфолио: понравилась система «MedTime», нужна такая же.',
+    w_gaza: 'Здравствуйте! Пишу по портфолио: понравился сайт «Gazablok», нужен такой же.',
     direct: 'Здравствуйте!'
   }
 };
@@ -237,67 +279,96 @@ function applyLang(lang) {
   /* Активдүү тил баскычы */
   document.querySelectorAll('.lang-btn').forEach((b) => {
     const active = b.dataset.lang === lang;
-    b.classList.toggle('bg-gold', active);
-    b.classList.toggle('text-ink', active);
     b.setAttribute('aria-pressed', String(active));
   });
 
   try { localStorage.setItem('lang', lang); } catch (e) { /* жок болсо мейли */ }
 
-  /* Тил алмашканда hero тексти кайра ойнойт */
-  playHeroText();
+  measure();
 }
 
-/* ---------- ТЕКСТ АНИМАЦИЯСЫ ----------
-   Аталык: сөз-сөз өйдө чыгат, алтын сөздөр жылтырайт.
-   Кичи сап: тамга-тамга пайда болот.
-   prefers-reduced-motion болсо, CSS анимацияларды өчүрөт. */
-function splitWords(el) {
-  if (el.querySelector('.w')) return; /* HTML'де алдын ала бөлүнгөн (кыргызча) */
-  let i = 0;
-  const walk = (node, cls) => {
-    [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const w = document.createElement('span');
-          w.className = 'w' + (cls ? ' ' + cls : '');
-          const inner = document.createElement('span');
-          inner.textContent = part;
-          inner.style.animationDelay = (80 + i++ * 60) + 'ms';
-          w.appendChild(inner);
-          frag.appendChild(w);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) {
-        walk(n, n.classList.contains('text-gold') ? 'gw' : cls);
-      }
-    });
-  };
-  walk(el, '');
+/* ---------- 4. ПОРТФОЛИО СЦЕНДЕРИ ----------
+   Ар бир .sheet экранга жабышып, кийинкиси анын үстүнө сыйгалап чыгат.
+   --s: 0 = барак ылдыйдан көрүндү, 1 = экранды толук ээледи, 2 = артынан дагы бир экран өттү.
+   Калган кыймылдын баары CSS'те, ушул бир сандан эсептелет. */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const scenes = [...document.querySelectorAll('.sheet')].map((el) => ({ el, mark: el.previousElementSibling, name: el.dataset.scene, h: 0, s: -1 }));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* Gazablok дубалы: блоктор ылдыйдан өйдө кезек менен түшөт */
+(function buildWall() {
+  const wall = document.querySelector('.wall');
+  if (!wall) return;
+  const ROWS = 8, COLS = 6, accent = new Set(['1-4', '3-0', '6-5', '7-2']);
+  const frag = document.createDocumentFragment();
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c <= COLS; c++) {
+      const b = document.createElement('i');
+      if (accent.has(r + '-' + c)) b.className = 'hot';
+      const shift = r % 2 ? 0.5 : 0;
+      b.style.left = (c - shift) / COLS * 100 + '%';
+      b.style.bottom = r / ROWS * 100 + '%';
+      b.style.setProperty('--d', (0.25 + r * 0.085 + ((c * 7 + r * 3) % 5) * 0.03).toFixed(3));
+      frag.appendChild(b);
+    }
+  }
+  wall.appendChild(frag);
+})();
+
+const hourHand = document.querySelector('.clock .hh');
+const minHand = document.querySelector('.clock .mh');
+const dayItems = [...document.querySelectorAll('.day li')];
+const DAY = [450, 465, 750, 1030]; /* 07:30, 07:45, 12:30, 17:10 — мүнөт менен */
+function setClock(s) {
+  const k = clamp((s - 0.7) / 0.65, 0, 1) * (DAY.length - 1);
+  const i = Math.min(Math.floor(k), DAY.length - 2);
+  const m = DAY[i] + (DAY[i + 1] - DAY[i]) * (k - i);
+  hourHand.setAttribute('transform', `rotate(${(m * 0.5).toFixed(1)} 100 100)`);
+  minHand.setAttribute('transform', `rotate(${(m * 6 % 360).toFixed(1)} 100 100)`);
+  const now = Math.round(k);
+  dayItems.forEach((li, n) => li.classList.toggle('on', n === now));
 }
 
-function splitChars(el) {
-  if (el.querySelector('.ch')) return; /* HTML'де алдын ала бөлүнгөн (кыргызча) */
-  const text = el.textContent;
-  el.textContent = '';
-  [...text].forEach((c, i) => {
-    const s = document.createElement('span');
-    s.className = 'ch';
-    s.style.animationDelay = (i * 18) + 'ms';
-    s.textContent = c;
-    el.appendChild(s);
+/* Илгичтеги экрандар: скроллдун ылдамдыгына жараша термелет (жөнөкөй маятник) */
+const rack = document.querySelector('.s-abad .scene');
+let swing = 0, swingV = 0, lastY = scrollY, swinging = false;
+function pendulum() {
+  swingV += -swing * 0.035 - swingV * 0.045;
+  swing += swingV;
+  rack.style.setProperty('--sw', swing.toFixed(3));
+  if (Math.abs(swing) + Math.abs(swingV) > 0.01) requestAnimationFrame(pendulum);
+  else swinging = false;
+}
+
+function measure() {
+  scenes.forEach((x) => { x.h = x.el.offsetHeight; });
+  scenes.forEach((x) => x.el.style.setProperty('--stick', Math.min(0, innerHeight - x.h) + 'px'));
+  paint();
+}
+let ticking = false;
+function paint() {
+  ticking = false;
+  const vh = innerHeight;
+  const dy = scrollY - lastY; lastY = scrollY;
+  scenes.forEach((x) => {
+    /* Телефондо барак экрандан бийик: сцена көрүнгөнгө чейин кыймылды бир аз кечиктиребиз */
+    const lag = clamp((x.h - vh) / vh, 0, 0.6) * 0.8;
+    const s = calm.matches ? 1.6 : clamp((vh - x.mark.getBoundingClientRect().bottom) / vh - lag, 0, 2.2);
+    if (Math.abs(s - x.s) < 0.002) return;
+    x.s = s;
+    x.el.style.setProperty('--s', s.toFixed(3));
+    x.el.classList.toggle('hit', s > 1.02);
+    if (x.name === 'sabak') setClock(s);
+    if (x.name === 'abad' && !calm.matches && s > 0.1 && s < 2.1) {
+      swingV += clamp(dy, -60, 60) * 0.006;
+      if (!swinging) { swinging = true; requestAnimationFrame(pendulum); }
+    }
   });
 }
-
-function playHeroText() {
-  const eyebrow = document.getElementById('heroEyebrow');
-  const title = document.getElementById('heroTitle');
-  if (eyebrow) splitChars(eyebrow);
-  if (title) splitWords(title);
-}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+addEventListener('resize', measure);
+addEventListener('load', measure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
 document.querySelectorAll('.lang-btn').forEach((b) =>
   b.addEventListener('click', () => applyLang(b.dataset.lang))
@@ -324,30 +395,12 @@ const mobileNav = document.getElementById('mobileNav');
 
 function setMenu(open) {
   mobileNav.classList.toggle('hidden', !open);
-  mobileNav.classList.toggle('flex', open);
+  menuBtn.classList.toggle('on', open);
   menuBtn.setAttribute('aria-expanded', String(open));
 }
 menuBtn.addEventListener('click', () => setMenu(mobileNav.classList.contains('hidden')));
 mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-
-/* ---------- 4. КӨРҮНҮҮ АНИМАЦИЯСЫ ---------- */
-const revealEls = document.querySelectorAll('.reveal');
-/* Бир топтогу элементтер кезек менен чыгат (карточкалар, тизмелер) */
-revealEls.forEach((el) => {
-  const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-  const idx = sibs.indexOf(el);
-  if (idx > 0) el.style.transitionDelay = Math.min(idx, 4) * 90 + 'ms';
-});
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach((el) => io.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('in'));
-}
+addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -361,7 +414,6 @@ const fPhone = document.getElementById('fPhone');
 function setError(input, errId, bad) {
   document.getElementById(errId).classList.toggle('hidden', !bad);
   input.setAttribute('aria-invalid', String(bad));
-  input.classList.toggle('border-[#F5B7A8]', bad);
 }
 
 const nameOk = () => fName.value.trim().length >= 2;
@@ -458,10 +510,10 @@ if (CONFIG.collectUrl) {
     const seen = new Set();
     const sio = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
-        if (en.isIntersecting && !seen.has(en.target.id)) { seen.add(en.target.id); track('section', en.target.id); }
+        if (en.isIntersecting && !seen.has(en.target)) { seen.add(en.target); track('section', en.target.id || en.target.dataset.track); }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('main section[id]').forEach((s) => sio.observe(s));
+    document.querySelectorAll('main section[id], main [data-track]').forEach((s) => sio.observe(s));
   }
 
   /* Скролл тереңдиги */
@@ -477,6 +529,9 @@ if (CONFIG.collectUrl) {
     const wa = e.target.closest('[data-wa]');
     if (wa) { track('cta_wa', wa.dataset.wa); return; }
     if (e.target.closest('#tgLink, #tgFoot')) track('cta_tg', '');
+    /* Портфолиодон кайсы жумуштун сайты ачылды («Статистика» барагында бөлүмдөр менен бирге көрүнөт) */
+    const open = e.target.closest('[data-open]');
+    if (open) track('section', 'ачылды: ' + open.dataset.open);
   });
 
   document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => track('lang', b.dataset.lang)));
@@ -488,83 +543,3 @@ if (CONFIG.collectUrl) {
     if (document.visibilityState === 'hidden') track('leave', String(Math.min(Math.round((Date.now() - t0) / 1000), 3600)));
   });
 }
-
-/* ---------- 7. HERO ФОНУ: бири-бирине байланган чекиттер ----------
-   Жеңил canvas (жүктөлгөндөн 3,5 сек кийин башталат): чекиттер жай жылат, жакындары сызык менен байланат. Hero көрүнбөсө же бет жашырылса — токтойт.
-   "prefers-reduced-motion" болсо — бир жолу гана тартылат. Баракчанын жүктөлүшүн кармабайт (idle убакытта башталат). */
-(function heroNetwork() {
-  const cv = document.getElementById('heroCanvas');
-  const ctx = cv && cv.getContext && cv.getContext('2d');
-  if (!ctx) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  let w = 0, h = 0, pts = [], raf = 0, visible = true;
-
-  function seed() {
-    const n = Math.round(Math.min(58, Math.max(22, innerWidth / 24)));
-    pts = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28, r: Math.random() * 1.3 + 0.6
-    }));
-  }
-  function resize() {
-    const r = cv.getBoundingClientRect();
-    w = r.width; h = r.height;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seed(); draw();
-  }
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const max = innerWidth < 640 ? 100 : 135;
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i];
-      for (let k = i + 1; k < pts.length; k++) {
-        const b = pts[k], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-        if (d2 < max * max) {
-          ctx.strokeStyle = 'rgba(201,178,124,' + (0.26 * (1 - Math.sqrt(d2) / max)).toFixed(3) + ')';
-          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-      ctx.fillStyle = 'rgba(228,218,192,.75)';
-      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
-    }
-  }
-  function step() {
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-    }
-    draw();
-    raf = requestAnimationFrame(step);
-  }
-  function update() {
-    const run = visible && !document.hidden && !reduce;
-    if (run && !raf) raf = requestAnimationFrame(step);
-    if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
-  }
-  function start() {
-    resize();
-    let t = 0;
-    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(resize, 200); });
-    document.addEventListener('visibilitychange', update);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((e) => { visible = e[0].isIntersecting; update(); }, { threshold: 0 }).observe(cv.parentElement);
-    }
-    update();
-  }
-  /* Баракча толук жүктөлүп, негизги мазмун көрүнгөндөн кийин гана баштайт (ылдамдыкты тоскоол кылбайт), жумшак пайда болот */
-  const begin = () => setTimeout(() => { cv.classList.add('on'); start(); }, 3500);
-  if (document.readyState === 'complete') begin();
-  else addEventListener('load', begin, { once: true });
-})();
-
-/* ---------- 8. Артыкчылыктар карточкаларынын жарыгы: чычкан/манжа артынан жүрөт ---------- */
-document.querySelectorAll('.adv-card').forEach((c) => {
-  c.addEventListener('pointermove', (e) => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, { passive: true });
-});
