@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Укажите размеры, выберите стекло и увидите примерную цену.">
+<meta property="og:title" content="Расчёт душевой и зеркала, демо">
+<meta property="og:description" content="Укажите размеры, выберите стекло и увидите примерную цену.">
+<title>Расчёт душевой и зеркала, демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c2350;--main:#343a94;--teal:#157680;--tile:#d3e0e2;--steel:#cbd1d6;--soft:#5b6079;--line:#d9dce6;--note:#dfe0f6;--bad:#a3231f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Golos Text","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:#fff}
+.brand{font-size:20px;font-weight:600}
+.lang{display:flex}
+.lang button{min-width:48px;min-height:44px;border:0;background:none;color:var(--soft);cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.note{margin:0;padding:8px 20px;background:var(--note);font-size:14px}
+
+.stage{position:sticky;top:0;z-index:2;background:var(--tile);overflow:hidden}
+.stage svg{display:block;width:100%;height:40vh;min-height:240px;max-height:380px}
+.dim{font-weight:600;fill:var(--ink)}
+
+.form{padding:22px 20px 130px;max-width:640px;margin:0 auto}
+h1{margin:0 0 4px;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 22px;color:var(--soft)}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+legend,.lbl{padding:0;margin-bottom:8px;font-weight:500}
+
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts label{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 12px;border:1px solid #8d92b3;border-radius:3px;line-height:1.25;font-size:15px;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){border-color:var(--main);box-shadow:inset 0 0 0 2px var(--main);font-weight:500}
+.opts label:has(:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.chip{flex:none;width:30px;height:36px;border:1px solid rgba(28,35,80,.4);border-radius:2px}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid rgba(28,35,80,.4)}
+
+.len{margin-bottom:18px}
+.lenrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.lenrow b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.ruler{display:flex;gap:8px}
+.ruler button{width:48px;border:1px solid #8d92b3;background:#fff;border-radius:3px;font-size:22px;cursor:pointer}
+.ruler input{flex:1;min-width:0;height:48px;margin:0;border-radius:2px;-webkit-appearance:none;appearance:none;cursor:ew-resize;
+  background:
+    repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 10%) 0 100%/100% 18px no-repeat,
+    repeating-linear-gradient(90deg,rgba(28,35,80,.6) 0 1px,transparent 1px 2%) 0 100%/100% 9px no-repeat,var(--steel)}
+.ruler input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:48px;border-radius:2px;background:var(--main);border:3px solid #fff;box-shadow:0 0 0 1px var(--main)}
+.ruler input::-moz-range-thumb{width:20px;height:42px;border-radius:2px;background:var(--main);border:3px solid #fff;box-shadow:0 0 0 1px var(--main)}
+
+.sum{margin:0 0 26px;border-top:2px solid var(--ink)}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sum dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:6px;font-weight:500}
+.field input{width:100%;height:52px;padding:0 14px;border:1px solid var(--soft);border-radius:3px;background:#fff}
+.field input[aria-invalid=true]{border:2px solid var(--bad)}
+.err{margin:6px 0 0;color:var(--bad);font-size:14px}
+.after{margin:0;color:var(--soft);font-size:14px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink)}
+.price{line-height:1.15}
+.price span{display:block;font-size:13px;color:var(--soft)}
+.price b{font-size:23px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.go{min-height:54px;padding:8px 18px;border:0;border-radius:3px;background:var(--main);color:#fff;font-weight:500;line-height:1.2;cursor:pointer}
+.go:hover{background:var(--ink)}
+
+/* Клавиатура ачылганда чийме экранды ээлебейт */
+body:has(.field input:focus) .stage{position:relative}
+@media (min-width:940px){
+  body{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) 480px;height:100vh;overflow:hidden}
+  .head,.note{grid-column:1/-1}
+  .stage,body:has(.field input:focus) .stage{position:relative;min-height:0}
+  .stage svg{position:absolute;inset:0;height:100%;max-height:none}
+  .form{overflow:auto;width:480px;margin:0;padding:30px 34px 130px}
+  .bar{left:auto;width:480px;padding-inline:34px}
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="brand" id="brand"></div>
+  <div class="lang" role="group" aria-label="Тил / Язык">
+    <button type="button" data-lang="ru">Рус</button>
+    <button type="button" data-lang="ky">Кырг</button>
+  </div>
+</header>
+<p class="note" id="note" data-t="note"></p>
+<section class="stage"><svg id="svg" role="img" preserveAspectRatio="xMidYMid meet"></svg></section>
+
+<form class="form" id="form" novalidate>
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <fieldset><legend data-t="what"></legend><div class="opts" data-opts="type"></div></fieldset>
+  <div id="lens"></div>
+  <fieldset data-for="shower"><legend data-t="glass"></legend><div class="opts" data-opts="glass"></div></fieldset>
+  <fieldset data-for="shower"><legend data-t="finish"></legend><div class="opts three" data-opts="finish"></div></fieldset>
+  <fieldset data-for="mirror"><legend data-t="shape"></legend><div class="opts three" data-opts="shape"></div></fieldset>
+  <fieldset data-for="mirror"><legend data-t="light"></legend><div class="opts" data-opts="light"></div></fieldset>
+  <dl class="sum" id="sum"></dl>
+  <div class="field"><label for="fname" data-t="fname"></label>
+    <input id="fname" name="name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1" hidden data-t="ename"></p></div>
+  <div class="field"><label for="fphone" data-t="fphone"></label>
+    <input id="fphone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0555 123 456" aria-describedby="e2"><p class="err" id="e2" hidden data-t="ephone"></p></div>
+  <div class="field"><label for="faddr" data-t="faddr"></label>
+    <input id="faddr" name="address" autocomplete="street-address"></div>
+  <p class="after" data-t="after"></p>
+</form>
+
+<div class="bar">
+  <div class="price" aria-live="polite"><span data-t="approx"></span><b id="price"></b></div>
+  <button class="go" type="submit" form="form" data-t="go"></button>
+</div>
+
+<script src="config.js"></script>
+<script>
+const C = window.CONFIG;
+const T = {
+ru:{note:"Демо, не официальный сайт. Цены указаны для примера, настоящие поставим по вашему прайсу.",
+ h1:"Рассчитайте душевую или зеркало по своим размерам", lead:"Меняйте размер и стекло, чертёж и цена обновятся сразу.",
+ what:"Что нужно", glass:"Стекло", finish:"Цвет фурнитуры", shape:"Форма зеркала", light:"Подсветка",
+ typeO:{corner:"Угловая кабина",niche:"Дверь в нишу",screen:"Перегородка",mirror:"Зеркало"},
+ glassO:{clear:"Прозрачное",fluted:"Рифлёное",matte:"Матовое",bronze:"Бронза"},
+ finishO:{chrome:"Хром",black:"Чёрный",gold:"Золото"},
+ shapeO:{rect:"Прямое",round:"Со скруглением",oval:"Овал"}, lightO:{off:"Без подсветки",on:"С подсветкой"},
+ w:"Ширина", d:"Глубина", h:"Высота", less:"Меньше", more:"Больше", cm:"см", m2:"м²", som:"сом", from:"от",
+ sGlass:"Стекло", sMirror:"Зеркало", sHard:"Фурнитура и монтаж", sShape:"Обработка формы", sLight:"Подсветка",
+ fname:"Ваше имя", fphone:"Телефон", faddr:"Адрес для замера (можно позже)", ename:"Напишите имя, чтобы мастер знал, к кому обращаться.", ephone:"Проверьте номер: нужно не меньше 9 цифр.",
+ after:"Откроется WhatsApp с готовым текстом. Точную цену мастер назовёт после замера.",
+ approx:"Примерная цена", go:"Записаться на замер", draw:"Чертёж", msg:"Здравствуйте! Хочу записаться на замер.",
+ mWhat:"Изделие", mSize:"Размер", mPrice:"Примерная цена на сайте", mName:"Имя", mPhone:"Телефон", mAddr:"Адрес"},
+ky:{note:"Демо, расмий сайт эмес. Баалар мисал үчүн коюлган, чыныгысын сиздердин прайс боюнча коёбуз.",
+ h1:"Душ кабинаны же күзгүнү өз өлчөмүңүзгө эсептеңиз", lead:"Өлчөмүн же айнегин өзгөртсөңүз, чийме менен баа дароо жаңырат.",
+ what:"Эмне керек", glass:"Айнек", finish:"Фурнитуранын түсү", shape:"Күзгүнүн формасы", light:"Жарыгы",
+ typeO:{corner:"Бурчтук кабина",niche:"Оюкка эшик",screen:"Тосмо айнек",mirror:"Күзгү"},
+ glassO:{clear:"Тунук",fluted:"Рифлёный",matte:"Күңүрт",bronze:"Коло түстүү"},
+ finishO:{chrome:"Хром",black:"Кара",gold:"Алтын"},
+ shapeO:{rect:"Түз",round:"Бурчу тегерек",oval:"Овал"}, lightO:{off:"Жарыксыз",on:"Жарыгы бар"},
+ w:"Туурасы", d:"Тереңдиги", h:"Бийиктиги", less:"Азайтуу", more:"Көбөйтүү", cm:"см", m2:"м²", som:"сом", from:"",
+ sGlass:"Айнек", sMirror:"Күзгү", sHard:"Фурнитура жана орнотуу", sShape:"Формасын иштетүү", sLight:"Жарыгы",
+ fname:"Атыңыз", fphone:"Телефонуңуз", faddr:"Замер үчүн дарек (кийин айтсаңыз да болот)", ename:"Атыңызды жазыңыз, уста кимге кайрыларын билсин.", ephone:"Номерди текшериңиз: 9 цифрадан кем болбошу керек.",
+ after:"WhatsApp даяр текст менен ачылат. Так баасын уста замерден кийин айтат.",
+ approx:"Болжолдуу баасы", go:"Замерге жазылуу", draw:"Чийме", msg:"Саламатсызбы! Замерге жазылайын дедим эле.",
+ mWhat:"Буюм", mSize:"Өлчөмү", mPrice:"Сайттагы болжолдуу баа", mName:"Аты", mPhone:"Телефону", mAddr:"Дареги"}
+};
+const METAL={chrome:"#8b959d",black:"#23252b",gold:"#b78a35"};
+const CHIP={clear:"linear-gradient(135deg,#eef7f7 45%,#fff 46% 54%,#dcebec 55%)",fluted:"repeating-linear-gradient(90deg,#a9c4c8 0 2px,#eef6f6 2px 6px)",matte:"#e9eeee",bronze:"#a98f78"};
+const S={lang:"ru",type:"corner",glass:"fluted",finish:"black",shape:"round",light:"on",size:{}};
+for(const k in C.limits){S.size[k]={};for(const a in C.limits[k])S.size[k][a]=C.limits[k][a][2]}
+const $=s=>document.querySelector(s), t=()=>T[S.lang], Z=()=>S.size[S.type], isM=()=>S.type==="mirror";
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0"), som=n=>fmt(n)+"\u00a0"+t().som;
+
+function calc(){
+  const z=Z(), r=n=>Math.round(n/C.roundTo)*C.roundTo, area=(z.w+(z.d||0))*z.h/1e4;
+  const rows=isM()
+    ? [["sMirror",r(area*C.mirror.perM2)],["sShape",C.mirror.shape[S.shape]],["sLight",S.light==="on"?C.mirror.light:0]]
+    : [["sGlass",r(area*C.glass[S.glass])],["sHard",C.hardware[S.type]+C.finish[S.finish]]];
+  return {area,rows:rows.filter(x=>x[1]),total:rows.reduce((a,x)=>a+x[1],0)};
+}
+
+/* ---------- чийме, сантиметр менен. y=0: дубал менен полдун чеги ---------- */
+const P=(pts,f,x="")=>`<polygon points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ")}" fill="${f}" ${x}/>`;
+const Ln=(x1,y1,x2,y2,c,w)=>`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+const DEFS=`<defs>
+ <pattern id="tiles" width="30" height="30" patternUnits="userSpaceOnUse" y="0"><rect width="30" height="30" fill="#d3e0e2"/><path d="M0 0H30M0 0V30" stroke="#f3f8f8" stroke-width="1.4"/></pattern>
+ <pattern id="wet" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#9fbfc4"/><path d="M0 0H15M0 0V15" stroke="#c7dcdf" stroke-width="1"/></pattern>
+ <linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#e2f0f1" stop-opacity=".5"/><stop offset="1" stop-color="#5f8d95" stop-opacity=".6"/></linearGradient>
+ <pattern id="fluted" width="3.4" height="10" patternUnits="userSpaceOnUse"><rect width="3.5" height="10" fill="url(#fl)"/></pattern>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+ <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3f4"/><stop offset=".5" stop-color="#b9cfd4"/><stop offset="1" stop-color="#d9e7e9"/></linearGradient></defs>`;
+function glass(pts,side){
+  const f={clear:"rgba(226,243,244,.30)",fluted:"url(#fluted)",matte:"rgba(240,245,245,.86)",bronze:"rgba(128,92,62,.50)"}[S.glass];
+  const [a,b,c,d]=pts, mix=(p,q,k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];
+  let s=P(pts,f,'stroke="#4d8288" stroke-width="1.1"');
+  if(side) s+=P(pts,"rgba(28,35,80,.09)");
+  if(S.glass==="clear"||S.glass==="bronze"){ // жалтыроо
+    s+=P([mix(a,b,.18),mix(a,b,.34),mix(d,c,.12),mix(d,c,-.0)].map(p=>p),"rgba(255,255,255,.22)");
+  }
+  return s;
+}
+function showerHead(x,h){ const m=METAL[S.finish]; // душ стойкасы
+  return Ln(x,-70,x,-h+2,m,2.2)+Ln(x,-h+2,x+24,-h+2,m,2.2)+`<path d="M${x+24} ${-h+2}v5M${x+13} ${-h+8}h22" stroke="${m}" stroke-width="2.6" fill="none"/>`+
+    `<rect x="${x-7}" y="-100" width="14" height="5" rx="2" fill="${m}"/>`+[15,20,25,30].map(k=>`<path d="M${x+k} ${-h+13}v${h-32}" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="5 6"/>`).join("");
+}
+function hdim(x1,x2,y,txt,fs,anchor){return `<path d="M${x1} ${y-5}v10M${x2} ${y-5}v10M${x1} ${y}H${x2}" stroke="#1c2350" stroke-width="1.2" fill="none"/><text x="${(x1+x2)/2}" y="${y+fs+3}" text-anchor="middle" class="dim" style="font-size:${fs}px">${txt}</text>`}
+function vdim(x,y1,y2,txt,fs){return `<path d="M${x-5} ${y1}h10M${x-5} ${y2}h10M${x} ${y1}V${y2}" stroke="#1c2350" stroke-width="1.2" fill="none"/><text transform="translate(${x-6} ${(y1+y2)/2}) rotate(-90)" text-anchor="middle" class="dim" style="font-size:${fs}px">${txt}</text>`}
+
+function draw(){
+  const z=Z(), box=$("#svg").getBoundingClientRect(); if(!box.height) return;
+  const cm=" "+t().cm, m=METAL[S.finish], w=z.w, h=z.h, x0=-w/2;
+  // Көрүнүш терезеси: бардык өлчөмдө бирдей масштаб сакталат
+  const need = S.type==="corner" ? {l:x0-45,r:w/2+Math.max(75,z.d*.42+35),t:-235,b:Math.max(75,z.d*.34+46)} : S.type==="mirror" ? {l:Math.min(-105,x0-42),r:Math.max(105,w/2+25),t:-238,b:32} : {l:x0-62,r:w/2+62,t:-235,b:44};
+  let W=need.r-need.l, H=need.b-need.t; const ratio=box.width/box.height;
+  if(W/H<ratio) W=H*ratio; else H=W/ratio;
+  const cx=(need.l+need.r)/2, vx=cx-W/2, vy=need.b-H, fs=Math.min(15,Math.max(9,14*H/box.height));
+  let s=DEFS+`<rect x="-900" y="-900" width="1800" height="900" fill="url(#tiles)"/><rect x="-900" y="0" width="1800" height="400" fill="#8fa3a8"/>`+Ln(-900,0,900,0,"#6f868c",1.6);
+
+  if(S.type==="corner"){
+    const dx=z.d*.42, dy=z.d*.34, F=[[x0,dy],[x0+w,dy],[x0+w,dy-h],[x0,dy-h]], B=[x0+w+dx,0];
+    // сол жагы дубал: жантайма көрүнүш, ошондуктан сол капталы дубалга тийип турат
+    s+=P([[x0,dy],[x0+dx,0],[x0+dx,-900],[x0,-900]],"url(#tiles)")+P([[x0,dy],[x0+dx,0],[x0+dx,-h],[x0,dy-h]],"url(#wet)")+P([[x0,dy],[x0+dx,0],[x0+dx,-900],[x0,-900]],"rgba(28,35,80,.10)");
+    s+=P([[-900,900*dy/dx+dy+0],[x0,dy],[x0,-900],[-900,-900]],"#c3d3d6")+P([[-900,400],[x0,400],[x0,dy],[-900,dy]],"#c3d3d6");
+    s+=`<rect x="${x0+dx}" y="${-h}" width="${w}" height="${h}" fill="url(#wet)"/>`;
+    s+=P([[x0,dy],[x0+w,dy],B,[x0+dx,0]],"#eef3f3",'stroke="#7e979c" stroke-width="1"')+P([[x0,dy],[x0+w,dy],[x0+w,dy+5],[x0,dy+5]],"#cfdadb")+P([[x0+w,dy],B,[B[0],5],[x0+w,dy+5]],"#b9c8ca");
+    s+=showerHead(x0+dx+w*.3,h-6);
+    s+=glass([[x0+w,dy],B,[B[0],-h],[x0+w,dy-h]],true)+Ln(x0+w,dy-h,B[0],-h,m,2.6)+Ln(B[0],0,B[0],-h,m,2);
+    const dw=Math.min(w*.62,80), dox=x0+w-dw;
+    s+=glass([[x0,dy],[dox,dy],[dox,dy-h],[x0,dy-h]])+glass([[dox,dy],[x0+w,dy],[x0+w,dy-h],[dox,dy-h]]);
+    s+=Ln(x0,dy-h,x0+w,dy-h,m,3)+Ln(x0,dy,x0,dy-h,m,2.4)+Ln(x0+w,dy,x0+w,dy-h,m,1.4);
+    for(const k of [.14,.86]) s+=`<rect x="${dox-3.5}" y="${dy-h*k-4}" width="7" height="8" fill="${m}"/>`;
+    s+=Ln(x0+w-9,dy-h*.42,x0+w-9,dy-h*.58,m,3.4);
+    s+=hdim(x0,x0+w,dy+19,w+cm,fs)+vdim(x0-14,dy-h,dy,h+cm,fs);
+    const ox=9,oy=11; s+=Ln(x0+w+ox,dy+oy,B[0]+ox,oy,"#1c2350",1.2)+`<text x="${x0+w+dx/2+ox+7}" y="${dy/2+oy+fs}" class="dim" style="font-size:${fs}px">${z.d+cm}</text>`;
+  } else if(S.type==="niche"){
+    s+=`<rect x="${x0}" y="-900" width="${w}" height="900" fill="url(#wet)"/>`+P([[x0,0],[x0+9,0],[x0+9,-900],[x0,-900]],"rgba(28,35,80,.16)")+`<rect x="${x0}" y="-4" width="${w}" height="8" fill="#eef3f3" stroke="#7e979c" stroke-width="1"/>`;
+    s+=showerHead(x0+w*.3,h-6);
+    const fixed=w>85, dw=fixed?Math.min(75,w*.62):w, dox=x0+w-dw;
+    if(fixed) s+=glass([[x0,-4],[dox,-4],[dox,-h],[x0,-h]]);
+    s+=glass([[dox,-4],[x0+w,-4],[x0+w,-h],[dox,-h]]);
+    s+=Ln(x0,-h,x0+w,-h,m,3)+Ln(x0,-4,x0,-h,m,2.6)+Ln(x0+w,-4,x0+w,-h,m,2.6);
+    for(const k of [.14,.86]) s+=`<rect x="${dox-(fixed?3.5:1)}" y="${-h*k-4}" width="7" height="8" fill="${m}"/>`;
+    s+=Ln(x0+w-10,-h*.42,x0+w-10,-h*.58,m,3.4)+hdim(x0,x0+w,17,w+cm,fs)+vdim(x0-14,-h,0,h+cm,fs);
+  } else if(S.type==="screen"){
+    s+=`<rect x="${x0-0}" y="-900" width="900" height="900" fill="url(#wet)"/><rect x="${x0}" y="-3" width="900" height="7" fill="#eef3f3" stroke="#7e979c" stroke-width="1"/>`;
+    s+=showerHead(x0+w*.35,h-6)+glass([[x0,-3],[x0+w,-3],[x0+w,-h],[x0,-h]]);
+    s+=Ln(x0,-3,x0,-h,m,3)+Ln(x0,-h,x0+w,-h,m,1.4)+Ln(x0+w-8,-h-3,900,-h-3,m,2.6)+`<rect x="${x0+w-13}" y="${-h-6}" width="10" height="11" fill="${m}"/>`;
+    s+=hdim(x0,x0+w,17,w+cm,fs)+vdim(x0-14,-h,0,h+cm,fs);
+  } else {
+    const tall=h>120, y1=tall?-12-h:-105-h+ (h>110?(h-110):0), rx=S.shape==="rect"?0:S.shape==="round"?Math.min(w,h)*.16:0;
+    const shape=(f,g,x="")=>S.shape==="oval"?`<ellipse cx="0" cy="${y1+h/2}" rx="${w/2+g}" ry="${h/2+g}" fill="${f}" ${x}/>`:`<rect x="${x0-g}" y="${y1-g}" width="${w+2*g}" height="${h+2*g}" rx="${rx?rx+g:0}" fill="${f}" ${x}/>`;
+    if(!tall){ // раковина
+      s+=`<rect x="-52" y="-84" width="104" height="13" rx="2" fill="#fff" stroke="#93a7ab"/><rect x="-48" y="-71" width="96" height="44" fill="#a88763" stroke="#6b5138" stroke-width=".8"/>`+Ln(-48,-49,48,-49,"#6b5138",.8)+`<path d="M0 -84v-13h12v4" stroke="#8b959d" stroke-width="3" fill="none"/>`;
+    }
+    if(S.light==="on") s+=shape("#fff6d8",7,'filter="url(#glow)"');
+    s+=shape("url(#mir)",0,'stroke="#7f9aa0" stroke-width="1"');
+    s+=`<clipPath id="cp">${shape("#000",0)}</clipPath><g clip-path="url(#cp)">${P([[x0+w*.12,y1+h],[x0+w*.3,y1+h],[x0+w*.75,y1],[x0+w*.57,y1]],"rgba(255,255,255,.35)")}${P([[x0+w*.36,y1+h],[x0+w*.41,y1+h],[x0+w*.86,y1],[x0+w*.81,y1]],"rgba(255,255,255,.35)")}</g>`;
+    s+=vdim(x0-16,y1,y1+h,h+cm,fs)+hdim(x0,x0+w,tall?14:y1+h+11>-90?14:14,w+cm,fs);
+  }
+  const v=$("#svg"); v.setAttribute("viewBox",[vx,vy,W,H].map(n=>n.toFixed(1)).join(" ")); v.innerHTML=s;
+  v.setAttribute("aria-label",`${t().draw}: ${t().typeO[S.type]}, ${sizeText()}`);
+}
+const sizeText=()=>Object.keys(Z()).map(a=>`${t()[a].toLowerCase()} ${Z()[a]} ${t().cm}`).join(", ");
+
+/* ---------- форма ---------- */
+function opts(key,vals,pic){$(`[data-opts=${key}]`).innerHTML=Object.entries(vals).map(([v,l])=>`<label><input type="radio" name="${key}" value="${v}" ${S[key]===v?"checked":""}>${pic?pic(v):""}<span>${l}</span></label>`).join("")}
+function build(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t()[e.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
+  $("#brand").textContent=C.name; $("#note").hidden=!C.demo;
+  opts("type",t().typeO); opts("shape",t().shapeO); opts("light",t().lightO);
+  opts("glass",t().glassO,v=>`<i class="chip" style="background:${CHIP[v]}"></i>`);
+  opts("finish",t().finishO,v=>`<i class="dot" style="background:${METAL[v]}"></i>`);
+  lens(); update();
+}
+function lens(){
+  $("#lens").innerHTML=Object.entries(C.limits[S.type]).map(([a,[lo,hi]])=>`<div class="len"><div class="lenrow"><label class="lbl" for="r-${a}">${t()[a]}</label><b id="o-${a}"></b></div>
+   <div class="ruler"><button type="button" data-step="-1" data-a="${a}" aria-label="${t().less}: ${t()[a]}">−</button><input type="range" id="r-${a}" data-a="${a}" min="${lo}" max="${hi}" step="1" value="${Z()[a]}"><button type="button" data-step="1" data-a="${a}" aria-label="${t().more}: ${t()[a]}">+</button></div></div>`).join("");
+}
+function update(){
+  document.querySelectorAll("[data-for]").forEach(e=>e.hidden=(e.dataset.for==="mirror")!==isM());
+  for(const a in Z()){$("#o-"+a).textContent=Z()[a]+" "+t().cm;const r=$("#r-"+a);r.value=Z()[a];r.setAttribute("aria-valuetext",Z()[a]+" "+t().cm)}
+  const p=calc(), ar=p.area.toFixed(2).replace(".",",")+" "+t().m2;
+  $("#sum").innerHTML=p.rows.map(([k,v],i)=>`<div><dt>${t()[k]}${i?"":", "+ar}</dt><dd>${som(v)}</dd></div>`).join("");
+  $("#price").textContent=(t().from?t().from+" ":"")+som(p.total);
+  draw();
+}
+function message(){
+  const x=t(), low=s=>s.toLowerCase(), r=[x.msg,"",`${x.mWhat}: ${x.typeO[S.type]}`,`${x.mSize}: ${sizeText()}`];
+  if(isM()) r.push(`${x.shape}: ${low(x.shapeO[S.shape])}`,`${x.light}: ${low(x.lightO[S.light])}`);
+  else r.push(`${x.glass}: ${low(x.glassO[S.glass])}`,`${x.finish}: ${low(x.finishO[S.finish])}`);
+  r.push(`${x.mPrice}: ${$("#price").textContent.replace(/\u00a0/g," ")}`,"",`${x.mName}: ${$("#fname").value.trim()}`,`${x.mPhone}: ${$("#fphone").value.trim()}`);
+  if($("#faddr").value.trim()) r.push(`${x.mAddr}: ${$("#faddr").value.trim()}`);
+  return r.join("\n");
+}
+const check=(i,e,ok)=>{i.setAttribute("aria-invalid",!ok);e.hidden=ok;return ok};
+const okName=()=>check($("#fname"),$("#e1"),$("#fname").value.trim().length>1);
+const okPhone=()=>check($("#fphone"),$("#e2"),$("#fphone").value.replace(/\D/g,"").length>=9);
+document.addEventListener("click",e=>{
+  const l=e.target.closest("[data-lang]"); if(l){S.lang=l.dataset.lang;build();return}
+  const b=e.target.closest("[data-step]"); if(b){const a=b.dataset.a,[lo,hi]=C.limits[S.type][a];Z()[a]=Math.min(hi,Math.max(lo,Z()[a]+ +b.dataset.step));update()}
+});
+$("#form").addEventListener("input",e=>{const i=e.target;
+  if(i.type==="range"){Z()[i.dataset.a]=+i.value;update()}
+  else if(i.type==="radio"){S[i.name]=i.value;if(i.name==="type")lens();update()}
+  else if(i.id==="fname"&&!$("#e1").hidden)okName(); else if(i.id==="fphone"&&!$("#e2").hidden)okPhone();
+});
+$("#form").addEventListener("submit",e=>{e.preventDefault();
+  const a=okName(), b=okPhone();
+  if(!a||!b){const f=a?$("#fphone"):$("#fname");f.focus({preventScroll:true});f.scrollIntoView({block:"center"});return}
+  window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(message())}`,"_blank","noopener");
+});
+new ResizeObserver(draw).observe($(".stage"));
+build();
+</script>
+</body>
+</html>

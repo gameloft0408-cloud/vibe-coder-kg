@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Выберите кухню или шкаф, укажите длину и увидите примерную цену.">
+<meta property="og:title" content="Расчёт мебели по размеру, демо">
+<meta property="og:description" content="Выберите кухню или шкаф, укажите длину и увидите примерную цену.">
+<title>Расчёт мебели, демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#cfd8d9; --floor:#9aa3a2; --ink:#33202b; --plum:#4d2a3e; --brass:#8f6518;
+  --tape:#e9bf55; --paper:#fff; --soft:#6d5e67; --line:#dcd6da; --bad:#a3231f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Golos Text","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+[hidden]{display:none!important}
+
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:var(--plum);color:#fff}
+.brand{font-size:20px;font-weight:600}
+.lang{display:flex}
+.lang button{min-width:48px;min-height:44px;border:0;background:none;color:#fff;opacity:.75;cursor:pointer}
+.lang button[aria-pressed=true]{opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.lang button:focus-visible{outline-color:#fff}
+.note{margin:0;padding:8px 20px;background:var(--tape);font-size:14px}
+
+.stage{position:sticky;top:0;z-index:2;background:var(--wall);overflow:hidden}
+.stage svg{display:block;width:100%;height:36vh;min-height:215px;max-height:340px;overflow:visible}
+.dim{font-size:15px;font-weight:600;fill:var(--ink)}
+
+.form{padding:22px 20px 130px;max-width:640px;margin:0 auto}
+h1{margin:0 0 4px;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 22px;color:var(--soft)}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+legend,.lbl{padding:0;margin-bottom:8px;font-weight:500}
+
+.opts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.opts label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:7px 10px;font-size:15px;line-height:1.25;cursor:pointer}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.opts label+label{border-left:1px solid var(--ink)}
+.opts input,.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--plum);color:#fff}
+.opts label:has(:focus-visible){outline:3px solid var(--brass);outline-offset:-3px}
+.opts small{font-size:13px;opacity:.85}
+
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw label{position:relative;width:46px;height:58px;border-radius:3px;border:1px solid rgba(51,32,43,.45);cursor:pointer}
+.sw label:has(:checked){box-shadow:0 0 0 3px #fff,0 0 0 6px var(--plum)}
+.sw label:has(:focus-visible){outline:3px solid var(--brass);outline-offset:7px}
+.swname{margin-left:4px;font-weight:400;color:var(--soft)}
+
+.len{margin-bottom:18px}
+.lenrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.lenrow b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.tape{display:flex;align-items:stretch;gap:8px}
+.tape button{width:48px;border:1px solid var(--ink);background:#fff;border-radius:6px;font-size:22px;cursor:pointer}
+.tape input{flex:1;min-width:0;height:52px;margin:0;border-radius:4px;-webkit-appearance:none;appearance:none;cursor:ew-resize;
+  background:
+    repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 10%) 0 0/100% 20px no-repeat,
+    repeating-linear-gradient(90deg,rgba(51,32,43,.7) 0 1px,transparent 1px 2%) 0 0/100% 10px no-repeat,var(--tape)}
+.tape input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:52px;border-radius:4px;background:var(--plum);border:3px solid #fff;box-shadow:0 0 0 1px var(--plum)}
+.tape input::-moz-range-thumb{width:22px;height:46px;border-radius:4px;background:var(--plum);border:3px solid #fff;box-shadow:0 0 0 1px var(--plum)}
+
+.sum{margin:0 0 26px;border-top:2px solid var(--ink)}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sum dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:6px;font-weight:500}
+.field input{width:100%;height:52px;padding:0 14px;border:1px solid var(--soft);border-radius:6px;background:#fff}
+.field input[aria-invalid=true]{border:2px solid var(--bad)}
+.err{margin:6px 0 0;color:var(--bad);font-size:14px}
+.after{margin:0;color:var(--soft);font-size:14px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink)}
+.price{line-height:1.15}
+.price span{display:block;font-size:13px;color:var(--soft)}
+.price b{font-size:23px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.go{min-height:54px;padding:8px 18px;border:0;border-radius:6px;background:var(--plum);color:#fff;font-weight:500;line-height:1.2;cursor:pointer}
+.go:hover{background:var(--ink)}
+
+/* Клавиатура ачылганда чийме экранды ээлебейт */
+body:has(.field input:focus) .stage{position:relative}
+@media (min-width:940px){
+  body{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) 480px;height:100vh;overflow:hidden}
+  .head,.note{grid-column:1/-1}
+  .stage{position:relative;min-height:0}
+  .stage svg{height:100%;max-height:none;position:absolute;inset:0}
+  .form{overflow:auto;padding:30px 34px 130px;margin:0;width:480px}
+  .bar{left:auto;width:480px;padding-inline:34px}
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="brand" id="brand"></div>
+  <div class="lang" role="group" aria-label="Тил / Язык">
+    <button type="button" data-lang="ru" aria-pressed="true">Рус</button>
+    <button type="button" data-lang="ky" aria-pressed="false">Кырг</button>
+  </div>
+</header>
+<p class="note" id="note" data-t="note"></p>
+<section class="stage"><svg id="svg" role="img" preserveAspectRatio="xMidYMax meet"></svg></section>
+
+<form class="form" id="form" novalidate>
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+
+  <fieldset><legend data-t="what"></legend>
+    <div class="opts" data-opts="type"></div></fieldset>
+
+  <div id="lens"></div>
+
+  <fieldset><legend data-t="facade"></legend>
+    <div class="opts" data-opts="facade"></div></fieldset>
+
+  <fieldset><legend><span data-t="color"></span><span class="swname" id="swname"></span></legend>
+    <div class="sw" id="sw"></div></fieldset>
+
+  <fieldset data-kitchen><legend data-t="upper"></legend>
+    <div class="opts" data-opts="upper"></div></fieldset>
+  <fieldset data-kitchen><legend data-t="top"></legend>
+    <div class="opts two" data-opts="top"></div></fieldset>
+
+  <dl class="sum" id="sum"></dl>
+
+  <div class="field"><label for="fname" data-t="fname"></label>
+    <input id="fname" name="name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1" hidden data-t="ename"></p></div>
+  <div class="field"><label for="fphone" data-t="fphone"></label>
+    <input id="fphone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0555 123 456" aria-describedby="e2"><p class="err" id="e2" hidden data-t="ephone"></p></div>
+  <div class="field"><label for="faddr" data-t="faddr"></label>
+    <input id="faddr" name="address" autocomplete="street-address"></div>
+  <p class="after" data-t="after"></p>
+</form>
+
+<div class="bar">
+  <div class="price" aria-live="polite"><span data-t="approx"></span><b id="price"></b></div>
+  <button class="go" type="submit" form="form" data-t="go"></button>
+</div>
+
+<script src="config.js"></script>
+<script>
+const C = window.CONFIG;
+const T = {
+ru:{note:"Демо, не официальный сайт. Цены указаны для примера, настоящие поставим по вашему прайсу.",
+ h1:"Рассчитайте мебель под свой размер", lead:"Передвиньте рулетку, и чертёж с ценой изменятся сразу.",
+ what:"Что нужно", facade:"Фасады", color:"Цвет", upper:"Верхние шкафы", top:"Столешница",
+ type:{straight:"Прямая кухня",corner:"Угловая кухня",wardrobe:"Шкаф-купе"},
+ facadeO:{ldsp:["ЛДСП","доступнее"],mdf:["МДФ","гладкий, крашеный"],classic:["Неоклассика","с рамкой"]},
+ upperO:{none:"Без верхних",normal:"Обычные",ceiling:"До потолка"},
+ topO:{laminate:["Пластик","влагостойкая"],stone:["Искусственный камень","без видимых швов"]},
+ colors:["белый","кашемир","серый","шалфей","графит","орех"],
+ len:"Длина", lenA:"Длина первой стены", lenB:"Длина второй стены", less:"Меньше", more:"Больше", m:"м", cm:"см", som:"сом",
+ sBody:"Шкафы и фасады", sTop:"Столешница", sCorner:"Угловой механизм", sDays:"Срок изготовления", days:"дней", from:"от",
+ fname:"Ваше имя", fphone:"Телефон", faddr:"Адрес для замера (можно позже)", ename:"Напишите имя, чтобы мастер знал, к кому обращаться.", ephone:"Проверьте номер: нужно не меньше 9 цифр.",
+ after:"Откроется WhatsApp с готовым текстом. Точную цену мастер назовёт после замера.",
+ approx:"Примерная цена", go:"Записаться на замер", draw:"Чертёж",
+ msg:"Здравствуйте! Хочу записаться на замер.", mWhat:"Мебель", mLen:"Длина", mPrice:"Примерная цена на сайте", mName:"Имя", mPhone:"Телефон", mAddr:"Адрес"},
+ky:{note:"Демо, расмий сайт эмес. Баалар мисал үчүн коюлган, чыныгысын сиздердин прайс боюнча коёбуз.",
+ h1:"Эмеректи өз өлчөмүңүзгө эсептеңиз", lead:"Рулетканы жылдырсаңыз, чийме менен баа дароо өзгөрөт.",
+ what:"Эмне керек", facade:"Фасад", color:"Түсү", upper:"Үстүнкү шкафтар", top:"Столешница",
+ type:{straight:"Түз ашкана",corner:"Бурчтук ашкана",wardrobe:"Шкаф-купе"},
+ facadeO:{ldsp:["ЛДСП","арзаныраак"],mdf:["МДФ","жылмакай, боёлгон"],classic:["Неоклассика","рамкасы бар"]},
+ upperO:{none:"Үстүнкүсү жок",normal:"Кадимки",ceiling:"Шыпка чейин"},
+ topO:{laminate:["Пластик","нымга чыдамдуу"],stone:["Жасалма таш","жиги көрүнбөйт"]},
+ colors:["ак","кашемир","боз","шалфей","графит","жаңгак"],
+ len:"Узундугу", lenA:"Биринчи дубалдын узундугу", lenB:"Экинчи дубалдын узундугу", less:"Азайтуу", more:"Көбөйтүү", m:"м", cm:"см", som:"сом",
+ sBody:"Шкафтар жана фасад", sTop:"Столешница", sCorner:"Бурчтук механизм", sDays:"Даярдоо мөөнөтү", days:"күн", from:"",
+ fname:"Атыңыз", fphone:"Телефонуңуз", faddr:"Замер үчүн дарек (кийин айтсаңыз да болот)", ename:"Атыңызды жазыңыз, уста кимге кайрыларын билсин.", ephone:"Номерди текшериңиз: 9 цифрадан кем болбошу керек.",
+ after:"WhatsApp даяр текст менен ачылат. Так баасын уста замерден кийин айтат.",
+ approx:"Болжолдуу баасы", go:"Замерге жазылуу", draw:"Чийме",
+ msg:"Саламатсызбы! Замерге жазылайын дедим эле.", mWhat:"Эмерек", mLen:"Узундугу", mPrice:"Сайттагы болжолдуу баа", mName:"Аты", mPhone:"Телефону", mAddr:"Дареги"}
+};
+const HEX = ["#f3f2ed","#cdbda8","#a7aba9","#8b9a84","#444a4e","#7b5337"];
+const L = C.limits;
+const S = {lang:"ru",type:"straight",facade:"mdf",color:3,upper:"normal",top:"laminate",
+  len:{straight:L.straight[2],cornerA:L.cornerA[2],cornerB:L.cornerB[2],wardrobe:L.wardrobe[2]}};
+const $ = s => document.querySelector(s);
+const t = () => T[S.lang];
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
+const metres = cm => (cm/100).toFixed(1).replace(".",",");
+const isK = () => S.type !== "wardrobe";
+const lenKeys = () => S.type==="corner" ? ["cornerA","cornerB"] : [S.type];
+
+function calc(){
+  const m = lenKeys().reduce((a,k)=>a+S.len[k],0)/100;
+  const r = n => Math.round(n/C.roundTo)*C.roundTo;
+  if(!isK()) { const body=r(m*C.perMeter.wardrobe[S.facade]); return {body,total:body}; }
+  const body = r(m*C.perMeter.kitchen[S.facade]*C.upper[S.upper]);
+  const top = r(m*C.top[S.top]);
+  const corner = S.type==="corner" ? C.corner : 0;
+  return {body,top,corner,total:body+top+corner};
+}
+
+/* ---------- чийме: бардык өлчөм сантиметр менен ---------- */
+const R = (x,y,w,h,f,extra="") => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" fill="${f}" ${extra}/>`;
+const EDGE = 'stroke="#33202b" stroke-opacity=".5" stroke-width=".7"';
+function door(x,y,w,h,handle){
+  const c = HEX[S.color]; let s = R(x,y,w,h,c,EDGE);
+  if(S.facade==="classic") s += R(x+5,y+5,w-10,h-10,"none",'stroke="#33202b" stroke-opacity=".38" stroke-width="1"')+R(x+7,y+7,w-14,h-14,"rgba(51,32,43,.05)");
+  if(S.facade==="ldsp") for(let i=1;i<4;i++) s += `<path d="M${x+w*i/4} ${y+1}v${h-2}" stroke="#33202b" stroke-opacity=".09" stroke-width=".7"/>`;
+  if(handle==="top") s += R(x+w/2-7,y+4,14,1.8,"#b98a32");
+  if(handle==="bottom") s += R(x+w/2-7,y+h-6,14,1.8,"#b98a32");
+  return s;
+}
+function kitchen(x0,len,o){
+  const n=Math.max(2,Math.round(len/60)), w=len/n, stone=S.top==="stone"; let s="";
+  s += R(x0,-10,len,10,"#33202b");
+  const oven = o.appliances ? Math.min(n-1,Math.floor(n*0.66)) : -1, sink = o.appliances ? Math.max(0,Math.floor(n*0.25)) : -1;
+  const uh = S.upper==="ceiling" ? 116 : 72, uy=-146-uh;
+  if(S.upper==="none") s += R(x0,-150,len,64,stone?"#e6e4df":"#f0f1ee",EDGE); 
+  else s += R(x0,-146,len,60,stone?"#e6e4df":"#f0f1ee");
+  for(let i=0;i<n;i++){
+    const x=x0+i*w;
+    if(i===oven){ s+=R(x,-82,w,72,HEX[S.color],EDGE)+R(x+3,-78,w-6,50,"#23262a")+R(x+8,-64,w-16,26,"#3c4348")+R(x+8,-73,w-16,2,"#b9bfc2"); }
+    else if(i===sink+1&&o.appliances){ for(let k=0;k<3;k++) s+=door(x,-82+k*24,w,24,"top"); }
+    else s+=door(x,-82,w,72,"top");
+    if(S.upper!=="none"){
+      if(i===oven) s+=R(x,-170,w,25,stone?"#e6e4df":"#f0f1ee")+R(x,uy,w,uh-22,HEX[S.color],EDGE)+R(x+2,-168,w-4,9,"#7f878a")+R(x+8,-159,w-16,3,"#4b5255");
+      else if(S.upper==="ceiling") s+=door(x,uy,w,40,"")+door(x,uy+40,w,uh-40,"bottom");
+      else s+=door(x,uy,w,uh,"bottom");
+    } else if(i===oven) s+=`<path d="M${x+w/2-9} -262h18v66l14 20h-46l14-20z" fill="#7f878a"/>`;
+  }
+  s += R(x0-1,-86,len+2,stone?5:4,stone?"#f7f6f2":"#6b5240",EDGE);
+  if(o.appliances){
+    const sx=x0+(sink+.5)*w, ox=x0+(oven+.5)*w;
+    s += `<path d="M${sx} -86v-24q0-8 9-8t9 8v3" fill="none" stroke="#6f7779" stroke-width="2.6"/>`;
+    s += R(ox-w*.42,-88,w*.84,2,"#1f2225");
+  }
+  return s;
+}
+function wardrobe(x0,len){
+  const n=Math.max(2,Math.round(len/85)), w=len/n; let s=R(x0,-245,len,245,"#33202b");
+  for(let i=0;i<n;i++){
+    const x=x0+i*w+1, dw=w-2, mir = i===Math.floor(n/2);
+    if(mir) s+=R(x,-238,dw,232,"#b4c6ca")+`<path d="M${x+dw*.15} -20L${x+dw*.7} -225M${x+dw*.4} -20L${x+dw*.9} -205" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>`+R(x,-238,dw,232,"none",'stroke="#b98a32" stroke-width="2.5"');
+    else { s+=door(x,-238,dw,232,""); s+=R(i<n/2?x+dw-7:x+4,-135,2.4,38,"#b98a32"); }
+  }
+  return s;
+}
+function dim(x,len,fs){
+  const y=18; return `<path d="M${x} ${y-7}v14M${x+len} ${y-7}v14M${x} ${y}h${len}" stroke="#33202b" stroke-width="1.4" fill="none"/>
+  <text x="${x+len/2}" y="${y+fs+4}" text-anchor="middle" class="dim" style="font-size:${fs}px">${metres(len)} ${t().m}</text>`;
+}
+function draw(){
+  const ks=lenKeys(), a=S.len[ks[0]], b=ks[1]?S.len[ks[1]]:0, tot=a+b, box=$("#svg").getBoundingClientRect();
+  const ratio=box.width/box.height, H=325, fitW=tot+60, W=Math.max(fitW,H*ratio), h=Math.max(H,W/ratio);
+  const x0=-tot/2, fs=Math.max(13,14*h/box.height*1.05);
+  let s = R(-3000,0,6000,600,"#a3acab")+R(-3000,-2.5,6000,2.5,"#eef1f0");
+  if(b) s += R(-3000,-900,3000+x0+a,900,"rgba(51,32,43,.05)")+`<path d="M${x0+a} -900V0L${x0+a} 0" stroke="#33202b" stroke-opacity=".35" stroke-width="1" stroke-dasharray="5 4"/>`;
+  s += isK() ? kitchen(x0,a,{appliances:true})+(b?kitchen(x0+a,b,{appliances:false}):"") : wardrobe(x0,a);
+  if(b) s += R(x0,-262,a,262,"rgba(51,32,43,.07)");
+  s += dim(x0,a,fs)+(b?dim(x0+a,b,fs):"");
+  const below=26+fs+6, up=h-below;
+  const svg=$("#svg"); svg.setAttribute("viewBox",`${-W/2} ${-up} ${W} ${h}`); svg.innerHTML=s;
+  svg.setAttribute("aria-label",`${t().draw}: ${t().type[S.type]}, ${ks.map(k=>metres(S.len[k])+" "+t().m).join(" + ")}`);
+}
+
+/* ---------- форма ---------- */
+function opts(key,values){
+  $(`[data-opts=${key}]`).innerHTML = Object.entries(values).map(([v,l])=>{
+    const [x,sm]=Array.isArray(l)?l:[l];
+    return `<label><input type="radio" name="${key}" value="${v}" ${S[key]===v?"checked":""}><span>${x}</span>${sm?`<small>${sm}</small>`:""}</label>`}).join("");
+}
+function build(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t()[e.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
+  $("#brand").textContent=C.name; $("#note").hidden=!C.demo;
+  opts("type",t().type); opts("facade",t().facadeO); opts("upper",t().upperO); opts("top",t().topO);
+  $("#sw").innerHTML=HEX.map((h,i)=>`<label style="background:${h}"><input type="radio" name="color" value="${i}" aria-label="${t().colors[i]}" ${S.color===i?"checked":""}></label>`).join("");
+  lens(); update();
+}
+function lens(){
+  const ks=lenKeys();
+  $("#lens").innerHTML=ks.map((k,i)=>{const [lo,hi]=L[k], lb=ks.length>1?(i?t().lenB:t().lenA):t().len;
+    return `<div class="len"><div class="lenrow"><label class="lbl" for="r-${k}">${lb}</label><b id="o-${k}"></b></div>
+    <div class="tape"><button type="button" data-step="-10" data-k="${k}" aria-label="${t().less}: ${lb}">−</button>
+    <input type="range" id="r-${k}" data-k="${k}" min="${lo}" max="${hi}" step="10" value="${S.len[k]}">
+    <button type="button" data-step="10" data-k="${k}" aria-label="${t().more}: ${lb}">+</button></div></div>`}).join("");
+}
+function update(){
+  document.querySelectorAll("[data-kitchen]").forEach(e=>e.hidden=!isK());
+  lenKeys().forEach(k=>{$("#o-"+k).textContent=metres(S.len[k])+" "+t().m; const r=$("#r-"+k); r.value=S.len[k]; r.setAttribute("aria-valuetext",S.len[k]+" "+t().cm)});
+  $("#swname").textContent=" "+t().colors[S.color];
+  const p=calc(), row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`, som=n=>fmt(n)+"\u00a0"+t().som;
+  $("#sum").innerHTML=row(t().sBody,som(p.body))+(p.top?row(t().sTop,som(p.top)):"")+(p.corner?row(t().sCorner,som(p.corner)):"")+row(t().sDays,C.leadDays+" "+t().days);
+  $("#price").textContent=(t().from?t().from+" ":"")+som(p.total);
+  draw();
+}
+function message(){
+  const x=t(), f=[x.type[S.type]], parts=[x.facadeO[S.facade][0], x.colors[S.color]];
+  const rows=[x.msg,"",`${x.mWhat}: ${f[0]}`,`${x.mLen}: ${lenKeys().map(k=>metres(S.len[k])+" "+x.m).join(" + ")}`,`${x.facade}: ${parts.join(", ")}`];
+  if(isK()) rows.push(`${x.upper}: ${x.upperO[S.upper].toLowerCase()}`,`${x.top}: ${x.topO[S.top][0].toLowerCase()}`);
+  rows.push(`${x.mPrice}: ${$("#price").textContent.replace(/\u00a0/g," ")}`,"",`${x.mName}: ${$("#fname").value.trim()}`,`${x.mPhone}: ${$("#fphone").value.trim()}`);
+  if($("#faddr").value.trim()) rows.push(`${x.mAddr}: ${$("#faddr").value.trim()}`);
+  return rows.join("\n");
+}
+const check=(inp,err,ok)=>{inp.setAttribute("aria-invalid",!ok);err.hidden=ok;return ok};
+const okName=()=>check($("#fname"),$("#e1"),$("#fname").value.trim().length>1);
+const okPhone=()=>check($("#fphone"),$("#e2"),$("#fphone").value.replace(/\D/g,"").length>=9);
+
+document.addEventListener("click",e=>{
+  const l=e.target.closest("[data-lang]"); if(l){S.lang=l.dataset.lang;build();return}
+  const b=e.target.closest("[data-step]"); if(b){const k=b.dataset.k,[lo,hi]=L[k];S.len[k]=Math.min(hi,Math.max(lo,S.len[k]+ +b.dataset.step));update()}
+});
+$("#form").addEventListener("input",e=>{
+  const i=e.target;
+  if(i.type==="range"){S.len[i.dataset.k]=+i.value;update()}
+  else if(i.type==="radio"){S[i.name]=i.name==="color"?+i.value:i.value;if(i.name==="type")lens();update()}
+  else if(i.id==="fname"&&!$("#e1").hidden)okName(); else if(i.id==="fphone"&&!$("#e2").hidden)okPhone();
+});
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const a=okName(), b=okPhone();
+  if(!a||!b){const f=a?$("#fphone"):$("#fname");f.focus({preventScroll:true});f.scrollIntoView({block:"center"});return}
+  window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(message())}`,"_blank","noopener");
+});
+new ResizeObserver(draw).observe($(".stage"));
+build();
+</script>
+</body>
+</html>
